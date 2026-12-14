@@ -1,0 +1,110 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SURVIVAL LEGENDS</title>
+<style>
+*{box-sizing:border-box}
+body{
+ margin:0;
+ height:100vh;
+ overflow:hidden;
+ display:flex;
+ justify-content:center;
+ align-items:center;
+ background:
+ radial-gradient(circle at 50% 45%,#542525,#10151d 55%,#050608);
+ color:white;
+ font-family:Arial,sans-serif;
+}
+.screen{
+ text-align:center;
+ width:100%;
+ padding:20px;
+}
+.logo{
+ font-size:clamp(38px,9vw,75px);
+ font-weight:1000;
+ letter-spacing:4px;
+ color:#fff;
+ text-shadow:0 0 12px #ff3434,0 0 35px #b90000;
+}
+.line{
+ width:180px;
+ height:4px;
+ background:#ed2525;
+ margin:22px auto;
+ box-shadow:0 0 15px red;
+}
+.subtitle{
+ letter-spacing:6px;
+ color:#c5c5c5;
+ font-size:12px;
+}
+button{
+ margin-top:55px;
+ padding:15px 42px;
+ background:linear-gradient(90deg,#8d1010,#ed3030);
+ color:white;
+ border:1px solid #ff8585;
+ font-size:17px;
+ font-weight:bold;
+ letter-spacing:3px;
+ cursor:pointer;
+}
+#loading{
+ display:none;
+ margin:35px auto 0;
+ width:80%;
+ max-width:300px;
+ height:8px;
+ background:#333;
+ border:1px solid #888;
+}
+#progress{
+ width:0%;
+ height:100%;
+ background:#ed3030;
+}
+#status{
+ color:#ddd;
+ margin-top:12px;
+ font-size:13px;
+ letter-spacing:3px;
+}
+</style>
+</head>
+<body>
+<div class="screen">
+ <div class="logo">SURVIVAL<br>LEGENDS</div>
+ <div class="line"></div>
+ <div class="subtitle">THE BATTLE BEGINS</div>
+ <button onclick="startGame()" id="start">START GAME</button>
+ <div id="loading">
+  <div id="progress"></div>
+ </div>
+ <div id="status"></div>
+</div>
+
+<script>
+function startGame(){
+ document.getElementById("start").style.display="none";
+ document.getElementById("loading").style.display="block";
+ let p=0;
+ let bar=document.getElementById("progress");
+ let status=document.getElementById("status");
+ let timer=setInterval(()=>{
+  p+=2;
+  bar.style.width=p+"%";
+  status.innerText="LOADING... "+p+"%";
+  if(p>=100){
+   clearInterval(timer);
+   status.innerText="OPENING SCREEN READY";
+  }
+ },60);
+}
+</script>
+</body>
+</html>
