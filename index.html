@@ -1,6 +1,6 @@
 
 <!DOCTYPE html>
-<html lang="en">
+<html lang="hi">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -8,103 +8,103 @@
 <style>
 *{box-sizing:border-box}
 body{
- margin:0;
- height:100vh;
- overflow:hidden;
- display:flex;
- justify-content:center;
- align-items:center;
- background:
- radial-gradient(circle at 50% 45%,#542525,#10151d 55%,#050608);
- color:white;
+ margin:0;background:#080b12;color:white;
  font-family:Arial,sans-serif;
 }
 .screen{
- text-align:center;
- width:100%;
- padding:20px;
+ display:none;min-height:100vh;width:100%;
+ text-align:center;padding:20px;
+ background:radial-gradient(circle,#263b55,#080b12 75%);
 }
-.logo{
- font-size:clamp(38px,9vw,75px);
- font-weight:1000;
- letter-spacing:4px;
- color:#fff;
- text-shadow:0 0 12px #ff3434,0 0 35px #b90000;
-}
-.line{
- width:180px;
- height:4px;
- background:#ed2525;
- margin:22px auto;
- box-shadow:0 0 15px red;
-}
-.subtitle{
- letter-spacing:6px;
- color:#c5c5c5;
- font-size:12px;
-}
+.screen.active{display:flex;flex-direction:column;
+ justify-content:center;align-items:center}
+h1{font-size:clamp(35px,9vw,65px);
+ color:#ff3030;text-shadow:0 0 20px red}
 button{
- margin-top:55px;
- padding:15px 42px;
- background:linear-gradient(90deg,#8d1010,#ed3030);
- color:white;
- border:1px solid #ff8585;
- font-size:17px;
- font-weight:bold;
- letter-spacing:3px;
- cursor:pointer;
+ background:linear-gradient(135deg,#ffcc00,#ff7b00);
+ color:#111;border:0;border-radius:10px;
+ padding:14px 25px;margin:8px;
+ font-size:18px;font-weight:bold;
 }
-#loading{
- display:none;
- margin:35px auto 0;
- width:80%;
- max-width:300px;
- height:8px;
- background:#333;
- border:1px solid #888;
-}
-#progress{
- width:0%;
- height:100%;
- background:#ed3030;
-}
-#status{
- color:#ddd;
- margin-top:12px;
- font-size:13px;
- letter-spacing:3px;
-}
+img{max-width:100%;border-radius:12px}
+.logo{font-size:20px;letter-spacing:4px}
+.menu{display:flex;flex-wrap:wrap;justify-content:center}
+.menu button{font-size:14px}
+#lobby{background:#101722}
+#lobby h2{color:#ffcf24}
+#loading p{font-size:24px}
+.small{font-size:13px;color:#ccc}
 </style>
 </head>
 <body>
-<div class="screen">
- <div class="logo">SURVIVAL<br>LEGENDS</div>
- <div class="line"></div>
- <div class="subtitle">THE BATTLE BEGINS</div>
- <button onclick="startGame()" id="start">START GAME</button>
- <div id="loading">
-  <div id="progress"></div>
+
+<!-- OPENING SCREEN -->
+<section id="opening" class="screen active">
+ <h1>SURVIVAL<br>LEGENDS</h1>
+ <p class="logo">THE BATTLE BEGINS</p>
+ <button onclick="showScreen('loading')">TAP TO START</button>
+</section>
+
+<!-- LOADING SCREEN -->
+<section id="loading" class="screen">
+ <h1>SURVIVAL LEGENDS</h1>
+ <img src="loading-screen.png" alt="Loading Screen">
+ <p>LOADING... <span id="percent">0</span>%</p>
+ <button onclick="showScreen('login')">CONTINUE</button>
+</section>
+
+<!-- LOGIN SCREEN -->
+<section id="login" class="screen">
+ <h1>SURVIVAL LEGENDS</h1>
+ <p>WELCOME TO THE BATTLE</p>
+ <button onclick="showScreen('lobby')">GUEST / OFFLINE</button>
+ <button onclick="alert('Google Login abhi taiyar nahi hai.')">LOGIN WITH GOOGLE</button>
+ <button onclick="alert('Account system abhi taiyar nahi hai.')">CREATE ACCOUNT</button>
+ <p class="small">Guest mode: Demo Lobby</p>
+</section>
+
+<!-- LOBBY SCREEN -->
+<section id="lobby" class="screen">
+ <h2>SURVIVAL LEGENDS</h2>
+ <img src="lobby-screen.png" alt="Game Lobby">
+ <p>SELECT GAME MODE</p>
+ <div class="menu">
+  <button onclick="selectMode('BR - Bermuda')">BR</button>
+  <button onclick="selectMode('Clash Squad')">CS</button>
+  <button onclick="selectMode('Battle Ground')">BATTLE GROUND</button>
+  <button onclick="selectMode('Lone Wolf')">LONE WOLF</button>
+  <button onclick="selectMode('Custom Challenge')">CUSTOM</button>
  </div>
- <div id="status"></div>
-</div>
+ <h3 id="mode">BR - Bermuda</h3>
+ <button onclick="startMatch()">START</button>
+ <p class="small">SURVIVAL LEGENDS • DEMO VERSION</p>
+</section>
+
+<!-- MATCH LOADING -->
+<section id="match" class="screen">
+ <h1>GET READY!</h1>
+ <p id="matchMode">BR - Bermuda</p>
+ <p>Match preparation demo</p>
+ <button onclick="showScreen('lobby')">BACK TO LOBBY</button>
+</section>
 
 <script>
-function startGame(){
- document.getElementById("start").style.display="none";
- document.getElementById("loading").style.display="block";
- let p=0;
- let bar=document.getElementById("progress");
- let status=document.getElementById("status");
- let timer=setInterval(()=>{
-  p+=2;
-  bar.style.width=p+"%";
-  status.innerText="LOADING... "+p+"%";
-  if(p>=100){
-   clearInterval(timer);
-   status.innerText="OPENING SCREEN READY";
-  }
- },60);
+function showScreen(id){
+ document.querySelectorAll('.screen').forEach(s=>{
+  s.classList.remove('active');
+ });
+ document.getElementById(id).classList.add('active');
+}
+function selectMode(name){
+ document.getElementById('mode').innerText=name;
+}
+function startMatch(){
+ document.getElementById('matchMode').innerText=
+ document.getElementById('mode').innerText;
+ showScreen('match');
 }
 </script>
 </body>
 </html>
+
+ 
