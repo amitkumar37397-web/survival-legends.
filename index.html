@@ -69,40 +69,59 @@ img{max-width:100%;border-radius:12px}
  <p class="small">Guest mode: Demo Lobby</p>
 </section>
 
-<!-- LOBBY SCREEN -->
-
-<!-- LOBBY SCREEN -->
+<!-- SURVIVAL LEGENDS INTERACTIVE LOBBY -->
 <section id="lobby" class="screen">
-  <div style="width:100%;min-height:90vh;background:#101820;color:white;text-align:center;padding:12px;box-sizing:border-box;">
-
-    <h1 style="color:#ffcc00;">SURVIVAL LEGENDS</h1>
-    <h2>GAME LOBBY</h2>
+  <div style="width:100%;max-width:900px;position:relative;">
 
     <img
       src="file_00000000a0dc8211b0a51d7d428ae1b6.png"
-      alt="Survival Legends Lobby"
-      style="width:100%;max-height:330px;object-fit:contain;border-radius:12px;"
+      style="width:100%;display:block;"
+      alt="SURVIVAL LEGENDS LOBBY"
     >
 
-    <h3>SELECT GAME MODE</h3>
+    <div style="position:absolute;inset:0;">
 
-    <div style="display:flex;flex-wrap:wrap;justify-content:center;gap:8px;">
-      <button onclick="selectMode('BR - Bermuda')">BR</button>
-      <button onclick="selectMode('CS')">CS</button>
-      <button onclick="selectMode('Battle Ground')">BATTLE GROUND</button>
-      <button onclick="selectMode('Lone Wolf')">LONE WOLF</button>
-      <button onclick="selectMode('Custom Challenge')">CUSTOM</button>
+      <!-- LEFT MENU -->
+      <button onclick="openPanel('EVENTS')" style="position:absolute;left:0%;top:18%;width:20%;height:9%;opacity:0;">EVENTS</button>
+      <button onclick="openPanel('STORE')" style="position:absolute;left:0%;top:27%;width:20%;height:9%;opacity:0;">STORE</button>
+      <button onclick="openPanel('LUCK ROYALE')" style="position:absolute;left:0%;top:36%;width:20%;height:9%;opacity:0;">LUCK ROYALE</button>
+      <button onclick="openPanel('CHARACTER')" style="position:absolute;left:0%;top:45%;width:20%;height:9%;opacity:0;">CHARACTER</button>
+      <button onclick="openPanel('VAULT')" style="position:absolute;left:0%;top:54%;width:20%;height:9%;opacity:0;">VAULT</button>
+      <button onclick="openPanel('PET')" style="position:absolute;left:0%;top:63%;width:20%;height:9%;opacity:0;">PET</button>
+      <button onclick="openPanel('COLLECTION')" style="position:absolute;left:0%;top:72%;width:20%;height:9%;opacity:0;">COLLECTION</button>
+
+      <!-- RIGHT MENU -->
+      <button onclick="openPanel('CHARACTER')" style="position:absolute;right:0%;top:34%;width:17%;height:9%;opacity:0;">CHARACTER</button>
+      <button onclick="openPanel('WEAPON')" style="position:absolute;right:0%;top:43%;width:17%;height:9%;opacity:0;">WEAPON</button>
+      <button onclick="openPanel('PET')" style="position:absolute;right:0%;top:52%;width:17%;height:9%;opacity:0;">PET</button>
+      <button onclick="openPanel('VAULT')" style="position:absolute;right:0%;top:61%;width:17%;height:9%;opacity:0;">VAULT</button>
+      <button onclick="openPanel('COLLECTION')" style="position:absolute;right:0%;top:70%;width:17%;height:9%;opacity:0;">COLLECTION</button>
+
+      <!-- TOP MENU -->
+      <button onclick="openPanel('FRIENDS')" style="position:absolute;right:12%;top:0%;width:10%;height:12%;opacity:0;">FRIENDS</button>
+      <button onclick="openPanel('MAILBOX')" style="position:absolute;right:5%;top:0%;width:7%;height:12%;opacity:0;">MAILBOX</button>
+      <button onclick="openPanel('SETTINGS')" style="position:absolute;right:0%;top:0%;width:6%;height:12%;opacity:0;">SETTINGS</button>
+
+      <!-- BOTTOM GAME MODES -->
+      <button onclick="openPanel('MESSAGE')" style="position:absolute;left:0%;bottom:0%;width:6%;height:13%;opacity:0;">MESSAGE</button>
+      <button onclick="openPanel('BR')" style="position:absolute;left:7%;bottom:0%;width:16%;height:13%;opacity:0;">BR</button>
+      <button onclick="openPanel('CS')" style="position:absolute;left:24%;bottom:0%;width:14%;height:13%;opacity:0;">CS</button>
+      <button onclick="openPanel('BATTLE GROUND')" style="position:absolute;left:39%;bottom:0%;width:20%;height:13%;opacity:0;">BATTLE GROUND</button>
+      <button onclick="openPanel('LONE WOLF')" style="position:absolute;left:60%;bottom:0%;width:15%;height:13%;opacity:0;">LONE WOLF</button>
+      <button onclick="openPanel('CUSTOM')" style="position:absolute;left:76%;bottom:0%;width:13%;height:13%;opacity:0;">CUSTOM</button>
+      <button onclick="openPanel('START')" style="position:absolute;right:0%;bottom:0%;width:12%;height:13%;opacity:0;">START</button>
+
     </div>
 
-    <h3 id="mode">BR - Bermuda</h3>
-
-    <button onclick="startMatch()"
-      style="background:#ffcc00;color:black;font-size:22px;padding:12px 35px;border:0;border-radius:8px;">
-      START
-    </button>
+    <div id="lobbyPanel" style="display:none;background:#172333;color:white;padding:20px;text-align:center;border:2px solid #ffcc00;border-radius:12px;">
+      <h2 id="panelTitle">LOBBY</h2>
+      <p>Coming Soon</p>
+      <button onclick="closePanel()">BACK TO LOBBY</button>
+    </div>
 
   </div>
 </section>
+
 
 
 <!-- MATCH LOADING -->
